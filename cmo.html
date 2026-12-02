@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Casa | 19 · Protótipo CMO as a Service</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@400;500;600&family=Tenor+Sans&display=swap">
+<style>
+/* Layout: abertura escura, lista que ganha foco ao rolar, trilho horizontal preso à rolagem para as quatro etapas, duas palavras que se encontram. */
+
+/* ========== PADRÕES ==========
+   Os mesmos da Home. Todo espaçamento, tamanho de fonte, entrelinha e espaçamento de letras sai desta lista.
+   Exceção declarada: a assinatura CASA|19 (tamanho próprio de logotipo). */
+:root{
+  /* cor */
+  --white:#ffffff; --black:#0b0b0b; --graphite:#141414; --mid:#6b6b6b; --pale:#ececeb; --hair:#d6d6d4; --dim:#9a9a98; --soft:#d2d2cf; --ink:#3d3d3d;
+
+  /* famílias */
+  --display:"Cormorant Garamond","Cormorant",Georgia,"Times New Roman",serif;
+  --text:"Montserrat","Helvetica Neue",Arial,sans-serif;
+  --logo:"Tenor Sans","Montserrat","Helvetica Neue",Arial,sans-serif;
+
+  /* espaço: base de 8 px */
+  --s1:8px; --s2:16px; --s3:24px; --s4:32px; --s5:48px; --s6:64px; --s7:96px; --s8:128px;
+  --sec:clamp(96px,12vw,160px);
+  --sec-sm:clamp(64px,8vw,128px);
+  --nav:72px;
+  --gut:max(var(--s3),env(safe-area-inset-left,0px));
+  --gutr:max(var(--s3),env(safe-area-inset-right,0px));
+  --wrap:1320px;
+
+  /* tamanhos de fonte */
+  --fs-label:11px;
+  --fs-ui:12px;
+  --fs-body:16px;
+  --fs-lead:clamp(17px,1.4vw,20px);
+  --fs-h4:clamp(24px,2.6vw,36px);
+  --fs-h3:clamp(30px,3.6vw,48px);
+  --fs-h2:clamp(28px,min(5.2vw,6.6vh),80px);
+  --fs-h1:clamp(44px,min(8.4vw,13vh),140px);
+  --fs-display:clamp(48px,min(10vw,16vh),180px);
+  --fs-hero:clamp(46px,min(10.2vw,11.5vh),172px);
+
+  /* entrelinha */
+  --lh-display:.92; --lh-title:1.08; --lh-body:1.6;
+  /* espaçamento de letras */
+  --tr-display:-.018em; --tr-ui:.14em; --tr-label:.2em;
+  /* medida de leitura */
+  --measure:44ch;
+
+  --ease:cubic-bezier(.2,.7,.1,1);
+}
+
+html{scroll-behavior:smooth}
+body{background:var(--white);color:var(--black);font-family:var(--text);font-size:var(--fs-body);line-height:var(--lh-body);overflow-x:clip}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}
+ul,ol{list-style:none}
+h1,h2,h3{font-family:var(--display);font-weight:400;text-wrap:balance}
+a{color:inherit;text-decoration:none}
+em{font-style:italic}
+p{max-width:var(--measure)}
+.in{max-width:var(--wrap);margin:0 auto;padding-left:var(--gut);padding-right:var(--gutr)}
+.eyebrow{font-size:var(--fs-label);letter-spacing:var(--tr-label);text-transform:uppercase;font-weight:500;line-height:var(--lh-body)}
+.dark{background:var(--black);color:var(--white)}
+.btn{display:inline-block;font:500 var(--fs-ui)/1 var(--text);letter-spacing:var(--tr-ui);text-transform:uppercase;padding:var(--s2) var(--s4);border:1px solid currentColor;transition:background .3s,color .3s}
+.dark .btn:hover{background:var(--white);color:var(--black)}
+.link{font-size:var(--fs-ui);letter-spacing:var(--tr-ui);text-transform:uppercase;font-weight:500;border-bottom:1px solid currentColor;padding-bottom:4px}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.ph{background:var(--pale);color:var(--mid);display:flex;align-items:flex-end;padding:var(--s2);font-size:var(--fs-label);letter-spacing:var(--tr-ui);text-transform:uppercase;max-width:100%}
+.dark .ph{background:#1c1c1c;color:var(--dim)}
+
+/* menu com fundo desfocado */
+nav{position:fixed;inset:0 0 auto;z-index:20;padding-top:env(safe-area-inset-top,0px);color:var(--black);background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(20px) saturate(1.3);backdrop-filter:blur(20px) saturate(1.3);transition:background .45s,color .45s}
+nav.on-dark{color:var(--white);background:rgba(11,11,11,.5)}
+nav .in{display:flex;justify-content:space-between;align-items:center;gap:var(--s3);height:var(--nav)}
+.mark{font-family:var(--logo);font-weight:400;letter-spacing:var(--tr-ui);white-space:nowrap}
+.mark i{display:inline-block;width:1px;height:1.25em;background:currentColor;margin:0 .42em 0 .28em;vertical-align:-.22em}
+nav .brand{font-size:19px}
+nav ul{display:flex;align-items:center;gap:var(--s4);font-size:var(--fs-ui);letter-spacing:var(--tr-ui);text-transform:uppercase;font-weight:500}
+nav .here{border-bottom:1px solid currentColor;padding-bottom:4px}
+nav .go{border:1px solid currentColor;padding:var(--s1) var(--s2)}
+
+/* abertura */
+.hero{margin-top:calc(-1*env(safe-area-inset-top,0px))}
+.hero .in{box-sizing:border-box;min-height:92vh;min-height:92svh;display:flex;flex-direction:column;justify-content:flex-end;padding-block:calc(env(safe-area-inset-top,0px) + var(--nav) + var(--s6)) var(--s7)}
+.hero .eyebrow{color:var(--dim);margin-bottom:var(--s4);animation:rise 1.1s var(--ease) both}
+.hero h1{font-size:var(--fs-hero);line-height:var(--lh-display);letter-spacing:var(--tr-display)}
+.hero h1 span{display:block;animation:rise 1.1s var(--ease) both}
+.hero h1 span:nth-child(2){animation-delay:.14s}
+.hero-foot{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--s4) var(--s6);margin-top:var(--s5);padding-top:var(--s4);border-top:1px solid #3a3a3a;animation:rise 1.1s .36s var(--ease) both}
+.hero-foot p{max-width:54ch;color:var(--soft);font-size:var(--fs-lead);text-wrap:pretty}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.done .hero .eyebrow,.done .hero h1 span,.done .hero-foot{animation:none}
+
+/* o que é */
+.what{padding-block:var(--sec)}
+.what .eyebrow{color:var(--mid);display:block;margin-bottom:var(--s4)}
+.what h2{font-size:var(--fs-h2);line-height:var(--lh-title);max-width:24ch}
+.what h2 span{color:var(--mid)}
+
+/* para quem: título fixo, lista que ganha foco */
+.who{padding-block:0 var(--sec)}
+.who-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:var(--s7);align-items:start}
+.who-side{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--nav) + var(--s5))}
+.who-side .eyebrow{color:var(--mid);display:block;margin-bottom:var(--s3)}
+.who-side h2{font-size:var(--fs-h3);line-height:var(--lh-title)}
+.focus li{font-family:var(--display);font-size:var(--fs-h3);line-height:var(--lh-title);padding:var(--s5) 0;border-top:1px solid var(--hair);opacity:.22;transition:opacity .6s}
+.focus li.on{opacity:1}
+.focus li:last-child{border-bottom:1px solid var(--hair)}
+.notyet{margin-top:var(--s6);padding:var(--s4);background:var(--pale)}
+.notyet .eyebrow{display:block;margin-bottom:var(--s1)}
+.notyet p{max-width:54ch;color:var(--ink)}
+
+/* como funciona: trilho horizontal */
+.how{height:420vh}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.how-head{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3);margin-bottom:var(--s5)}
+.how-head .eyebrow{color:var(--dim)}
+.how-head .count{font:500 var(--fs-ui)/1 var(--text);letter-spacing:var(--tr-ui);color:var(--dim);font-variant-numeric:tabular-nums}
+.track{display:flex;gap:6vw;padding-left:var(--gut);padding-right:var(--gutr);width:max-content;will-change:transform;transform:translate3d(calc(var(--p,0)*var(--dist,0)*-1px),0,0)}
+.panel{width:min(82vw,980px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:var(--s5);align-items:end}
+.panel h3{font-size:var(--fs-display);line-height:var(--lh-display);letter-spacing:var(--tr-display);margin-bottom:var(--s4)}
+.panel p{color:var(--soft)}
+.panel .ph{aspect-ratio:4/5;max-height:58vh}
+.line{height:1px;background:#3a3a3a;margin-top:var(--s5);position:relative}
+.line i{position:absolute;inset:0 auto 0 0;background:var(--white);width:calc(var(--p,0)*100%)}
+
+/* marketing + comercial */
+.meet{height:240vh}
+.meet .pin{align-items:center;text-align:center}
+.meet .w{display:block;font-family:var(--display);font-size:var(--fs-display);line-height:var(--lh-display);letter-spacing:var(--tr-display);will-change:transform}
+.meet .a{transform:translate3d(calc((1 - var(--p,0))*-26vw),0,0)}
+.meet .b{transform:translate3d(calc((1 - var(--p,0))*26vw),0,0);font-style:italic}
+.meet .c{margin-top:var(--s5);font-size:var(--fs-label);letter-spacing:var(--tr-label);text-transform:uppercase;font-weight:500;opacity:max(.15,calc(var(--p,0)*3 - 2))}
+.after{padding-block:0 var(--sec)}
+.after p{font-family:var(--display);font-size:var(--fs-h4);line-height:var(--lh-title);max-width:30ch;margin-left:auto}
+
+/* quem acompanha */
+.lead-sec{padding-block:var(--sec);background:var(--pale)}
+.lead-sec .ph{background:#dcdcda}
+.lead-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:var(--s7);align-items:end}
+.portrait{aspect-ratio:4/5}
+.lead-grid .eyebrow{color:var(--mid);display:block;margin-bottom:var(--s3)}
+.lead-grid h2{font-size:var(--fs-h3);line-height:var(--lh-title);margin-bottom:var(--s3);max-width:18ch}
+.lead-grid p{color:var(--ink)}
+.lead-grid p + p{margin-top:var(--s2)}
+
+/* perguntas */
+.faq{padding-block:var(--sec)}
+.faq-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:var(--s7)}
+.faq h2{font-size:var(--fs-h3);line-height:var(--lh-title)}
+.faq small{display:block;margin-top:var(--s3);color:var(--mid);font-size:var(--fs-ui);max-width:34ch}
+details{border-top:1px solid var(--hair)}
+details:last-child{border-bottom:1px solid var(--hair)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:var(--s3);align-items:baseline;padding:var(--s3) 0;font-family:var(--display);font-size:var(--fs-h4);line-height:var(--lh-title)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--text);font-size:var(--fs-lead);font-weight:400;transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 0 var(--s4);max-width:58ch;color:var(--ink)}
+
+/* saída */
+.out{padding-block:var(--sec) var(--s7)}
+.out h2{font-size:var(--fs-h1);line-height:var(--lh-display);letter-spacing:var(--tr-display);margin-bottom:var(--s5);max-width:12ch}
+.out-row{display:flex;gap:var(--s4);align-items:center;flex-wrap:wrap}
+.out-row span{color:var(--dim);font-size:var(--fs-ui);max-width:var(--measure)}
+.out footer{padding-block:var(--s5) var(--s7);border-top:1px solid #2a2a2a;margin-top:var(--s8);display:flex;justify-content:space-between;gap:var(--s3);flex-wrap:wrap;font-size:var(--fs-ui);color:var(--dim)}
+
+@media (max-width:860px){
+  nav li:not(:last-child){display:none}
+  .hero .in{padding-bottom:var(--s6)}
+  .hero-foot{grid-template-columns:minmax(0,1fr);gap:var(--s3)}
+  .who-grid,.lead-grid,.faq-grid{grid-template-columns:minmax(0,1fr);gap:var(--s5)}
+  .who-side{position:static}
+  .focus li{padding:var(--s4) 0}
+  .panel{width:84vw;grid-template-columns:minmax(0,1fr);gap:var(--s3)}
+  .panel .ph{aspect-ratio:16/9;order:-1;max-height:26vh}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .hero .eyebrow,.hero h1 span,.hero-foot{animation:none}
+  .focus li{opacity:1}
+  .how,.meet{height:auto}
+  .pin{position:static;height:auto;padding-block:var(--s7)}
+  .track{width:auto;flex-direction:column;gap:var(--s6);transform:none}
+  .panel{width:auto}
+  .line,.how-head .count{display:none}
+  .meet .a,.meet .b{transform:none}
+  .meet .c{opacity:1}
+}
+</style>
+</head>
+<body>
+<nav aria-label="Principal" class="on-dark">
+  <div class="in">
+    <a class="brand mark" href="index.html" aria-label="Casa 19, início">CASA<i></i>19</a>
+    <ul>
+      <li><a class="here" href="#topo">CMO as a Service</a></li>
+      <li><a href="#como">Como funciona</a></li>
+      <li><a href="#perguntas">Perguntas</a></li>
+      <li><a class="go" href="#conversa">Iniciar uma conversa</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="dark hero" id="topo">
+  <div class="in">
+    <div class="eyebrow">CMO as a Service</div>
+    <h1><span>Marketing na</span><span><em>mesa de decisão.</em></span></h1>
+    <div class="hero-foot">
+      <p>Uma atuação contínua, com a visão de quem responde pelo marketing inteiro da empresa e a estrutura para colocar em prática o que for decidido.</p>
+      <a class="link" href="#quem">Ver se faz sentido para a minha empresa</a>
+    </div>
+  </div>
+</header>
+
+<section class="what in">
+  <span class="eyebrow">O que é</span>
+  <h2>A Casa | 19 assume a direção de marketing da sua empresa. <span>Entende o negócio, organiza as prioridades, participa das decisões e executa as frentes necessárias.</span></h2>
+</section>
+
+<section class="who in" id="quem">
+  <div class="who-grid">
+    <div class="who-side">
+      <span class="eyebrow">Para quem faz sentido</span>
+      <h2>Empresas que já têm estrutura e sentem que falta direção.</h2>
+    </div>
+    <div>
+      <ul class="focus">
+        <li class="on">O marketing faz muita coisa, e as ações pouco conversam entre si.</li>
+        <li>O comercial e a comunicação seguem caminhos separados.</li>
+        <li>Existe agência, fornecedor ou equipe interna, mas ninguém olhando o todo.</li>
+        <li>A empresa cresceu mais do que a imagem que transmite.</li>
+        <li>Quem responde pelo crescimento decide sozinho o que o marketing deve fazer.</li>
+      </ul>
+      <div class="notyet">
+        <span class="eyebrow">Quando ainda não é o momento</span>
+        <p>Se a busca é por alguém que apenas execute pedidos, ou por resultado em poucas semanas, este modelo não vai servir. Preferimos dizer isso antes da primeira conversa.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="dark how" id="como" data-scene="track" aria-label="Como funciona">
+  <div class="pin">
+    <div class="in how-head"><span class="eyebrow">Como funciona</span><span class="count" id="count">1 / 4</span></div>
+    <ol class="track" id="track">
+      <li class="panel"><div><h3>Entender</h3><p>Começamos pelo negócio: o momento da empresa, o que já está em andamento e como o comercial trabalha hoje.</p></div><div class="ph">Bastidor de reunião</div></li>
+      <li class="panel"><div><h3>Priorizar</h3><p>Organizamos as frentes por ordem de importância. Nem tudo precisa acontecer agora, e algumas coisas não precisam acontecer.</p></div><div class="ph">Material de planejamento</div></li>
+      <li class="panel"><div><h3>Dirigir</h3><p>Assumimos a visão de CMO. Participamos das decisões, questionamos e apontamos quando algo não faz sentido.</p></div><div class="ph">Geórgia com o cliente</div></li>
+      <li class="panel"><div><h3>Executar</h3><p>A estrutura full service da Casa coloca em prática o que foi definido: posicionamento, conteúdo, branding, sites, materiais comerciais, campanhas e audiovisual.</p></div><div class="ph">Bastidor de gravação</div></li>
+    </ol>
+    <div class="in"><div class="line"><i></i></div></div>
+  </div>
+</section>
+
+<section class="meet" data-scene="meet" aria-label="Marketing e comercial">
+  <div class="pin">
+    <span class="w a">Marketing</span>
+    <span class="w b">Comercial</span>
+    <span class="c">Na mesma conversa</span>
+  </div>
+</section>
+<section class="after in">
+  <p>É comum entrarmos por uma frente de marketing e percebermos que o gargalo está na venda, no posicionamento ou na percepção de valor. Por isso olhamos as duas áreas juntas.</p>
+</section>
+
+<section class="lead-sec">
+  <div class="in lead-grid">
+    <div class="ph portrait">Retrato real da Geórgia</div>
+    <div>
+      <span class="eyebrow">Quem acompanha</span>
+      <h2>A fundadora participa da estratégia de cada cliente.</h2>
+      <p>A Geórgia soma mais de 25 anos em marketing e negócios e está presente nas decisões, não apenas na apresentação inicial.</p>
+      <p>O atendimento é próximo, direto e consultivo. Boutique no atendimento, full service na execução.</p>
+    </div>
+  </div>
+</section>
+
+<section class="faq in" id="perguntas">
+  <div class="faq-grid">
+    <div>
+      <h2>Perguntas que ouvimos antes de começar</h2>
+      <small>Respostas em rascunho, escritas a partir do briefing, para revisão da Geórgia.</small>
+    </div>
+    <div>
+      <details open>
+        <summary>Quanto custa?</summary>
+        <p>Depende do momento da empresa e das frentes envolvidas. A proposta vem depois de uma primeira conversa, quando já entendemos o contexto e o que faz sentido.</p>
+      </details>
+      <details>
+        <summary>Em quanto tempo aparecem os resultados?</summary>
+        <p>Não prometemos milagre nem prazo curto. O que muda primeiro é a clareza: prioridades definidas, frentes organizadas e marketing e comercial trabalhando na mesma direção.</p>
+      </details>
+      <details>
+        <summary>Qual a diferença para uma agência tradicional?</summary>
+        <p>Uma agência recebe a demanda e executa. Nós participamos da decisão sobre o que deve ser feito, e só então executamos.</p>
+      </details>
+      <details>
+        <summary>Já usamos IA internamente. Ainda precisamos de vocês?</summary>
+        <p>A ferramenta produz. Decidir o que produzir, para quem e em que ordem continua sendo trabalho de direção, e é esse o nosso papel.</p>
+      </details>
+      <details>
+        <summary>Já temos agência ou equipe interna. Dá para trabalhar junto?</summary>
+        <p>Sim. Muitas empresas chegam com fornecedores e equipe próprios. O que costuma faltar é alguém olhando o todo e dando direção a essas frentes.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="dark out" id="conversa">
+  <div class="in">
+    <h2>Conte como está <em>o seu marketing hoje.</em></h2>
+    <div class="out-row">
+      <a class="btn" href="index.html#conversa">Conversar sobre o meu negócio</a>
+      <span>Retornamos no mesmo dia útil ou no seguinte. A proposta só vem depois de entendermos o contexto.</span>
+    </div>
+  </div>
+  <footer class="in">
+    <span>Casa | 19 Marketing Estratégico</span>
+    <span>Protótipo de experiência. Os blocos cinza serão substituídos por fotos e vídeos reais.</span>
+  </footer>
+</section>
+
+<script>
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  setTimeout(function(){ document.documentElement.classList.add('done'); }, 2600);
+  var navEl = document.querySelector('nav');
+  function navTheme(){
+    var els = document.elementsFromPoint(innerWidth / 2, navEl.offsetHeight / 2), dark = false;
+    for (var i = 0; i < els.length; i++){
+      if (navEl.contains(els[i])) continue;
+      var m = getComputedStyle(els[i]).backgroundColor.match(/[\d.]+/g);
+      if (!m || (m.length > 3 && +m[3] === 0)) continue;
+      dark = (0.299 * m[0] + 0.587 * m[1] + 0.114 * m[2]) < 128; break;
+    }
+    navEl.classList.toggle('on-dark', dark);
+  }
+  addEventListener('scroll', navTheme, {passive:true}); navTheme();
+  addEventListener('load', navTheme); addEventListener('resize', navTheme); setTimeout(navTheme, 600);
+  if (reduce) return;
+  var scenes = [].slice.call(document.querySelectorAll('[data-scene]'));
+  var track = document.getElementById('track'), count = document.getElementById('count'), queued = false;
+  function progress(el){
+    var r = el.getBoundingClientRect(), total = r.height - innerHeight;
+    return total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 0;
+  }
+  function measure(){
+    track.style.setProperty('--dist', Math.max(0, track.scrollWidth - innerWidth));
+  }
+  function tick(){
+    queued = false;
+    scenes.forEach(function(el){
+      var p = progress(el);
+      el.style.setProperty('--p', p.toFixed(4));
+      if (el.dataset.scene === 'track') count.textContent = Math.min(4, Math.floor(p * 3.999) + 1) + ' / 4';
+    });
+  }
+  addEventListener('scroll', function(){ if (!queued){ queued = true; requestAnimationFrame(tick); } }, {passive:true});
+  addEventListener('resize', function(){ measure(); tick(); });
+  measure(); tick();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ measure(); tick(); });
+
+  var items = [].slice.call(document.querySelectorAll('.focus li'));
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting){ items.forEach(function(i){ i.classList.toggle('on', i === e.target); }); } });
+    }, {rootMargin:'-45% 0px -45% 0px'});
+    items.forEach(function(i){ io.observe(i); });
+  } else { items.forEach(function(i){ i.classList.add('on'); }); }
+})();
+</script>
+</body>
+</html>
