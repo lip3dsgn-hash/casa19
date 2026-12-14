@@ -1,2 +1,5 @@
+# Prévia: o site só deve ser indexado no domínio definitivo (CONFIG indexar=True no build).
 User-agent: *
 Disallow: /
+
+Sitemap: https://lip3dsgn-hash.github.io/casa19/sitemap.xml
